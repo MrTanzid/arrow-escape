@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>Arrow Escape: Puzzle Game - Brain Teaser &amp; Logic Puzzle</title>
+<meta name="description" content="Challenge your brain with Arrow Escape! Solve tricky arrow puzzles, find the correct escape paths, and clear boards filled with up to 300 arrows. Test your logic and become the ultimate arrow puzzle master!">
+<meta name="keywords" content="Arrow Puzzle, Arrow Escape, Brain Teaser, Logic Puzzle, Unblock Puzzle, Arrow Game, Casual Puzzle, Brain Training, Strategy Game">
+<meta name="theme-color" content="#3188E8">
+<meta name="mobile-web-app-capable" content="yes">
+<meta property="og:title" content="Arrow Escape: Puzzle Game">
+<meta property="og:description" content="Think Smart. Find the Way. Escape Every Arrow.">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="css/style.min.css">
+<link rel="preconnect" href="https://sdk.crazygames.com" crossorigin>
+<!-- Load CrazyGames SDK without blocking the first paint. It initializes in the background after the dashboard is already visible; local storage remains available as a fallback. -->
+<script>window.__AE_CG_SDK_LOAD_STATE = 'loading';</script>
+<script async src="https://sdk.crazygames.com/crazygames-sdk-v3.js"
+        onload="window.__AE_CG_SDK_LOAD_STATE='loaded'"
+        onerror="window.__AE_CG_SDK_LOAD_STATE='failed'"></script>
+</head>
+<body>
+
+<!-- SVG sprite: interface icons -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></symbol>
+  <symbol id="i-back" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-gear" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="6.2"/><circle cx="12" cy="12" r="2.2"/><path d="M12 2.5v2.6M12 18.9v2.6M2.5 12h2.6M18.9 12h2.6M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8"/></g></symbol>
+  <symbol id="i-hint" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></g></symbol>
+  <symbol id="i-undo" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14L4 9l5-5M4 9h10a6 6 0 0 1 0 12h-3"/></g></symbol>
+  <symbol id="i-shuffle" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 3h5v5M4 20L21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/></g></symbol>
+  <symbol id="i-remove" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M8.5 8.5l7 7M15.5 8.5l-7 7"/></g></symbol>
+  <symbol id="i-coin" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" style="fill:var(--blue)"/><circle cx="12" cy="12" r="7.2" fill="none" style="stroke:var(--on)" stroke-width="1.6"/><path d="M12 7.5v9M9.6 10c0-1 1-1.6 2.4-1.6s2.4.6 2.4 1.6-1 1.4-2.4 1.8-2.4.7-2.4 1.8 1 1.6 2.4 1.6 2.4-.6 2.4-1.6" fill="none" style="stroke:var(--on)" stroke-width="1.5" stroke-linecap="round"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/></symbol>
+  <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/></symbol>
+  <symbol id="i-fit" viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2.8l2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.2 6.4 20.2l1.1-6.3L2.9 9.5l6.3-.9z"/></symbol>
+  <symbol id="i-palette" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 1 0 0 18c1.4 0 2-.9 2-1.8 0-1.4-1.3-1.7-1.3-3 0-1 .8-1.7 1.8-1.7H17a4 4 0 0 0 4-4C21 6.6 17 3 12 3z"/></g><circle cx="7.5" cy="11" r="1.3" fill="currentColor"/><circle cx="10.5" cy="7.2" r="1.3" fill="currentColor"/><circle cx="15.2" cy="7.8" r="1.3" fill="currentColor"/></symbol>
+  <symbol id="i-trophy" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4zM7 6H4v2a3 3 0 0 0 3 3M17 6h3v2a3 3 0 0 1-3 3"/></g></symbol>
+  <symbol id="i-cal" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="3.5"/><path d="M3 10h18M8 3v4M16 3v4"/></g></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></g></symbol>
+  <symbol id="i-grid" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><rect x="4" y="4" width="6.5" height="6.5" rx="1.6"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.6"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.6"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.6"/></g></symbol>
+  <symbol id="i-arrows" viewBox="0 0 24 24"><g fill="currentColor"><path d="M4 11h9v2H4z"/><path d="M12 6l7 6-7 6z"/></g></symbol>
+  <symbol id="i-flame" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c.5 3.5 6 6 6 11a6 6 0 0 1-12 0c0-2.5 1.3-4 2.5-5 0 2 1 3 2 3 1.5-2.5.5-6 1.5-9z"/></g></symbol>
+  <symbol id="i-gift" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11h16v9H4zM3 7h18v4H3zM12 7v13M12 7C9 7 7 6 7.5 4.5S11 3.5 12 7c1-3.5 4-4 4.5-2.5S15 7 12 7z"/></g></symbol>
+  <symbol id="i-target" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1"/></g></symbol>
+  <symbol id="i-flag" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21V4M5 4h12l-2.5 4L17 12H5"/></g></symbol>
+  <symbol id="i-bolt" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L4 14h6l-1 8 9-12h-6z"/></g></symbol>
+  <symbol id="i-brain" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5a3 3 0 0 0-6 1 3 3 0 0 0-2 5 3 3 0 0 0 2 5 3 3 0 0 0 6 1zM12 5a3 3 0 0 1 6 1 3 3 0 0 1 2 5 3 3 0 0 1-2 5 3 3 0 0 1-6 1V5"/></g></symbol>
+  <symbol id="i-gem" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4h12l4 6-10 11L2 10zM2 10h20M9 4l-1 6 4 11 4-11-1-6"/></g></symbol>
+  <symbol id="i-crown" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8l4.5 4L12 5l4.5 7L21 8l-2 11H5z"/></g></symbol>
+  <symbol id="i-broken" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20.5C6 16 3 12.8 3 8.8A4.8 4.8 0 0 1 12 6.5a4.8 4.8 0 0 1 9 2.3c0 4-3 7.2-9 11.7zM12 6.5l-2 4.5 4 2-2 4"/></g></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></g></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></g></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6L6 18"/></g></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5z" fill="currentColor"/></symbol>
+</svg>
+
+<div id="app">
+
+  <!-- ===== GAME DASHBOARD (initial screen) ===== -->
+  <section id="menu" class="screen active">
+    <div class="menu-top">
+      <button type="button" class="icon-btn" id="btnSettings" aria-label="Settings" aria-haspopup="dialog" aria-controls="modals"><svg class="ic"><use href="#i-gear"/></svg></button>
+      <div class="coin-pill"><svg class="ic"><use href="#i-coin"/></svg><b id="menuCoins">0</b></div>
+    </div>
+    <div class="center-col menu-main">
+      <div class="menu-brand" aria-label="Arrow Escape game">
+        <h1 class="title">Arrow Escape</h1>
+        <div class="subtitle">Puzzle Game</div>
+      </div>
+      <span id="menuLevel" hidden>Level 1</span>
+      <button class="btn primary big" id="btnContinue"><svg class="ic"><use href="#i-play"/></svg><span id="continueText">Continue</span></button>
+      <button class="btn ghost sm" id="btnNew">New game</button>
+      <button class="daily-card" id="btnDaily">
+        <span class="dc-ic"><svg class="ic"><use href="#i-star"/></svg></span>
+        <span class="dc-txt"><b id="dailyTitle">Daily Puzzle</b><small id="dailySub">Same board for everyone</small></span>
+        <span class="dc-streak" id="dailyStreak">0</span>
+      </button>
+      <div class="tile-grid">
+        <button class="tile" id="btnLevels"><svg class="ic"><use href="#i-grid"/></svg><span>Levels</span></button>
+        <button class="tile" id="btnProfile"><svg class="ic"><use href="#i-user"/></svg><span>Profile</span></button>
+        <button class="tile" id="btnBoard"><svg class="ic"><use href="#i-trophy"/></svg><span>Leaderboard</span></button>
+        <button class="tile" id="btnThemes"><svg class="ic"><use href="#i-palette"/></svg><span>Themes</span></button>
+              </div>
+    </div>
+  </section>
+
+  <!-- ===== GAME ===== -->
+  <section id="game" class="screen">
+    <header class="topbar">
+      <button class="icon-btn" id="gBack" aria-label="Back"><svg class="ic"><use href="#i-back"/></svg></button>
+      <div class="top-title"><b id="gTitle">Level 1</b><small id="gSub"></small></div>
+      <button type="button" class="icon-btn" id="gSettings" aria-label="Settings" aria-haspopup="dialog" aria-controls="modals"><svg class="ic"><use href="#i-gear"/></svg></button>
+    </header>
+    <div class="infobar">
+      <div class="pill" title="Arrows remaining"><svg class="ic"><use href="#i-arrows"/></svg><b id="gRemain">0</b><small>left</small></div>
+      <div class="hearts" id="gHearts" aria-label="Lives"></div>
+      <div class="pill diff" id="gDiff">Easy</div>
+    </div>
+    <div class="board-wrap" id="boardWrap">
+      <canvas id="board"></canvas>
+    </div>
+    <div class="zoom">
+      <button class="icon-btn sm" id="zIn" aria-label="Zoom in"><svg class="ic"><use href="#i-plus"/></svg></button>
+      <button class="icon-btn sm" id="zOut" aria-label="Zoom out"><svg class="ic"><use href="#i-minus"/></svg></button>
+      <button class="icon-btn sm" id="zFit" aria-label="Fit board"><svg class="ic"><use href="#i-fit"/></svg></button>
+    </div>
+    <footer class="powerbar" id="powerbar">
+      <button class="power" data-p="hint"><svg class="ic"><use href="#i-hint"/></svg><span>Hint</span><em>0</em></button>
+      <button class="power" data-p="undo"><svg class="ic"><use href="#i-undo"/></svg><span>Undo</span><em>0</em></button>
+      <button class="power" data-p="shuffle"><svg class="ic"><use href="#i-shuffle"/></svg><span>Shuffle</span><em>0</em></button>
+      <button class="power" data-p="remove"><svg class="ic"><use href="#i-remove"/></svg><span>Remove</span><em>0</em></button>
+    </footer>
+  </section>
+
+  <div id="modals"></div>
+  <div id="toasts"></div>
+</div>
+
+<noscript><p style="padding:24px;font-family:sans-serif">Arrow Escape needs JavaScript enabled.</p></noscript>
+
+<!-- DEV: separate source files. The production build (npm run build / node tools/build.js) bundles these into dist/. -->
+<script src="js/game.min.js"></script>
+</body>
+</html>
